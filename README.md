@@ -30,6 +30,8 @@ Outputs: `table1.csv`, `results.json` (all model estimates, including multiple i
 - `demian/models.py`: OLS with HC3 standard errors, Firth-penalised logistic regression, multiple imputation by chained equations (statsmodels `MICEData`, predictive mean matching, m = 50, seed 20261203) with Rubin's rules and delta-adjusted missing-not-at-random sensitivity analyses.
 - `run_all.py`: all primary, secondary, sensitivity, exploratory and post hoc analyses, Table 1 and Figure 2.
 - `sensitivity_impute_igg.py`: sensitivity analysis in all 93 patients with missing IgG values multiply imputed and PK parameters derived from each completed profile.
+- `compare_gbs_mfs.py`: post hoc comparison of IgG pharmacokinetic parameters between GBS (AMAN or AIDP) and Miller Fisher syndrome (Supplementary Table S7 and Figure S1).
+  `python compare_gbs_mfs.py --main <main.xlsx> --supplement <supplement.csv> --out outputs`
 
 Results of multiple imputation depend on the random seed and library version; the versions used are pinned in `requirements.txt`.
 
