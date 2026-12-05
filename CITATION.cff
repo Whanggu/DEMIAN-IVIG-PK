@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "DEMIAN: analysis code for early serum IgG pharmacokinetics after IVIG in Guillain-Barré syndrome"
+version: 1.0.0
+license: MIT
+authors:
+  - {family-names: Kim, given-names: Jee-Eun, affiliation: "Soonchunhyang University Bucheon Hospital"}
+  - {family-names: Kim, given-names: Byung-Jo, affiliation: "Korea University Anam Hospital", orcid: "https://orcid.org/0000-0002-0445-7185"}
+  - {family-names: Suh, given-names: Bum Chun, affiliation: "Kangbuk Samsung Hospital", orcid: "https://orcid.org/0000-0002-3947-5615"}
+  - {family-names: Oh, given-names: Jeeyoung, affiliation: "Konkuk University Medical Center", orcid: "https://orcid.org/0000-0002-0378-2947"}
+  - {family-names: Kim, given-names: Jong Kuk, affiliation: "Dong-A University Hospital", orcid: "https://orcid.org/0000-0001-9204-3718"}
+  - {family-names: Shin, given-names: Kyong Jin, affiliation: "Haeundae Paik Hospital", orcid: "https://orcid.org/0000-0003-1349-1913"}
+  - {family-names: Nam, given-names: Tai-Seung, affiliation: "Chonnam National University Hwasun Hospital", orcid: "https://orcid.org/0000-0003-2771-8728"}
+  - {family-names: Shin, given-names: Ha Young, affiliation: "Severance Hospital, Yonsei University", orcid: "https://orcid.org/0000-0002-4408-8265"}
+  - {family-names: Shim, given-names: Gyu-Ri, affiliation: "Hanyang University Hospital"}
+  - {family-names: Bae, given-names: Jong Seok, affiliation: "Kangdong Sacred Heart Hospital, Hallym University", orcid: "https://orcid.org/0000-0002-4313-1786"}

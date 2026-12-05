@@ -1,0 +1,7 @@
+python_version >= "3.11"  # analyses were run with Python 3.13.18
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+openpyxl==3.1.5
