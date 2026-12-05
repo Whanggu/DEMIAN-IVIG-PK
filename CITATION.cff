@@ -4,7 +4,7 @@ title: "DEMIAN: analysis code for early serum IgG pharmacokinetics after IVIG in
 version: 1.0.0
 license: MIT
 authors:
-  - {family-names: Kim, given-names: Jee-Eun, affiliation: "Soonchunhyang University Bucheon Hospital"}
+  - {family-names: Kim, given-names: Jee-Eun, affiliation: "Soonchunhyang University Bucheon Hospital", orcid: "https://orcid.org/0000-0002-3811-3479"}
   - {family-names: Kim, given-names: Byung-Jo, affiliation: "Korea University Anam Hospital", orcid: "https://orcid.org/0000-0002-0445-7185"}
   - {family-names: Suh, given-names: Bum Chun, affiliation: "Kangbuk Samsung Hospital", orcid: "https://orcid.org/0000-0002-3947-5615"}
   - {family-names: Oh, given-names: Jeeyoung, affiliation: "Konkuk University Medical Center", orcid: "https://orcid.org/0000-0002-0378-2947"}
