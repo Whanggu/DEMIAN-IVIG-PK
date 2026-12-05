@@ -41,4 +41,4 @@ Released under the MIT Licence (see `LICENSE`). The patient data are not include
 
 ## Citation
 
-See `CITATION.cff`. Please cite the article and the archived version of this code: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24860275.svg)](https://doi.org/10.5281/zenodo.24860275) (v1.0.0).
+See `CITATION.cff`. Please cite the article and the archived version of this code: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24861845.svg)](https://doi.org/10.5281/zenodo.24861845) (v1.1.0).
