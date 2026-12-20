@@ -3,7 +3,10 @@
 1. Day-5 (delta1) and 2-week (dIgG2w) increments and inability to walk at 3 months
    in the same patients, with identical adjustment sets (Firth regression, Wald CIs as in v1).
 2. Baseline-corrected and uncorrected half-life restricted to patients with all three
-   post-infusion samples (days 5, 14 and 28).
+   post-infusion samples (days 5, 14 and 28): Table 1 by subtype, association with recovery
+   (Supplementary Table S1), the 11-day cut-off (Supplementary Table S4) and GBS vs Miller
+   Fisher syndrome (Supplementary Table S7; Holm correction across the nine parameters is in
+   compare_gbs_mfs.py).
 
 Usage:
     python addendum_v1_same_sample.py --main <main.xlsx> --supplement <supplement.csv> --out outputs
@@ -57,6 +60,19 @@ def run(main, supplement):
         p = stats.fisher_exact([[a.poor.sum(), len(a) - a.poor.sum()], [b.poor.sum(), len(b) - b.poor.sum()]])[1]
         R["cutoff11_3pt_" + label] = {"poor_gt11": int(a.poor.sum()), "n_gt11": len(a),
                                       "poor_le11": int(b.poor.sum()), "n_le11": len(b), "fisher_p": p}
+    q = lambda x: {"n": int(len(x)), "median": x.median(), "q1": x.quantile(.25), "q3": x.quantile(.75)}
+    for v in ("t_half_bc3", "t_half_raw3"):
+        a, b = P.loc[P.subtype == "AMAN", v].dropna(), P.loc[P.subtype == "AIDP", v].dropna()
+        R["table1_" + v] = {"AMAN": q(a), "AIDP": q(b), "P": stats.mannwhitneyu(a, b).pvalue}
+    # Supplementary Table S7: GBS (AMAN or AIDP) vs Miller Fisher syndrome
+    conc_all = d[["igg_pre", "igg_d5", "igg_w2", "igg_w4"]].to_numpy(float)
+    ok = np.isfinite(conc_all).all(axis=1)
+    d = d.assign(t_half_bc3=[half_life_loglinear(r[1:] - r[0], T_POST) if o else np.nan for r, o in zip(conc_all, ok)],
+                 t_half_raw3=[half_life_loglinear(r[1:], T_POST) if np.isfinite(r[1:]).all() else np.nan for r in conc_all])
+    grp = np.where(d.subtype.isin(["AMAN", "AIDP"]), "GBS", np.where(d.dx2.isin(["Classical MFS", "Partial MFS"]), "MFS", None))
+    for v in ("t_half_bc3", "t_half_raw3"):
+        a, b = d.loc[grp == "GBS", v].dropna(), d.loc[grp == "MFS", v].dropna()
+        R["S7_" + v] = {"GBS": q(a), "MFS": q(b), "P": stats.mannwhitneyu(a, b).pvalue}
     R["n_t_half_bc_any"] = int(P["t_half_bc"].notna().sum())
     R["n_t_half_bc_2pt"] = int((P["t_half_bc"].notna() & ~full3).sum())
     return R

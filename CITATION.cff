@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 title: "DEMIAN: analysis code for early serum IgG pharmacokinetics after IVIG in Guillain-Barré syndrome"
-version: 2.0.0
+version: 1.2.0
 date-released: 2026-12-20
 license: MIT
 authors:
