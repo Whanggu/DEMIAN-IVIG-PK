@@ -1,8 +1,8 @@
 # DEMIAN: early IVIG pharmacokinetics and outcome in Guillain–Barré syndrome
 
-Analysis code for the manuscript "Serum immunoglobulin G increments at the end of intravenous immunoglobulin infusion and 2 weeks after its start and functional recovery in Guillain–Barré syndrome: a prospective multicenter cohort study enriched for acute motor axonal neuropathy" (DEMIAN).
+Analysis code for the manuscript "Early serum immunoglobulin G pharmacokinetics after intravenous immunoglobulin as prognostic biomarkers in axonal and demyelinating Guillain–Barré syndrome: a prospective multicenter cohort study" (DEMIAN).
 
-**Version 2.0.0 (December 2026)** contains the revised analysis (`analysis_v2.py` and related scripts). Version 1 scripts are kept for transparency; see "Changes in v2" below.
+**The manuscript uses the v1 scripts (`run_all.py` and related) with the v1 visit labels, archived as v1.1.0.** The v2 scripts (`analysis_v2.py` and related, release v2.0.0) are an alternative analysis that relabels the visits from the case report form schedule; they are not used in the manuscript and are kept pending verification of the visit time points against source records.
 
 ## Data
 
@@ -15,11 +15,11 @@ The code expects two de-identified input files:
 | main workbook (`.xlsx`, sheet `data`) | one row per patient: study code (`id`), diagnoses (`dx1`, `dx2` = final review), age, sex, weight, antecedent events, MRC sum score (`mrc_a`–`mrc_e`), GBS disability score (`gds_a`–`gds_e`), serum IgG (`igg_pre`, `igg_d5`, `igg_w2`, `igg_w4`), albumin, PKSolver output (`xls_*`) |
 | supplement (`.csv`) | interim (2018) diagnosis (`C_diagnosis`), onset-to-IVIG interval in days, co-treatments |
 
-Time points (case report form RIdIN-GBS, Form B): a = admission (week 0), b = week 1, c = week 2, d = weeks 4–8, e = weeks 12–24. "N/D" entries are treated as missing.
+Time points as used in the manuscript (v1 scripts): a = admission, b = nadir, c = 4–8 weeks, d = 3 months, e = 6–12 months. "N/D" entries are treated as missing.
 
-Note: version 1 of this code labelled these visits as a = admission, b = nadir, c = 4–8 weeks, d = 3 months, e = 6–12 months. This labelling was wrong and is corrected in v2.
+The v2 scripts instead follow the visit schedule of the case report form (RIdIN-GBS, Form B): a = admission (week 0), b = week 1, c = week 2, d = weeks 4–8, e = weeks 12–24.
 
-## Changes in v2
+## Alternative analysis in v2 (not used in the manuscript)
 
 - Visits a–e relabelled as above; nadir = worst value at admission, week 1 or week 2 (lowest MRCSS, highest GDS).
 - Primary outcome: change in MRCSS from nadir to weeks 4–8; inability to walk (GDS ≥ 3) at weeks 4–8 as the main secondary outcome; weeks 12–24 as sensitivity analyses.
@@ -30,7 +30,7 @@ Note: version 1 of this code labelled these visits as a = admission, b = nadir, 
 
 ## Running
 
-v2 (revised manuscript):
+v2 (alternative analysis):
 
 ```
 pip install -r requirements.txt
@@ -42,7 +42,7 @@ python compare_gbs_mfs_v2.py --main <main.xlsx> --supplement <supplement.csv> --
 
 Outputs: `results_v2.json`, `table1_v2.csv`, `tableS8_ig_missing.csv`, `tableS9_outcome_missing.csv`, `results_v2_supp.json`, `sensitivity_impute_igg_v2.json`, `tableS7_v2.csv`, `gbs_vs_mfs_adjusted_v2.json`.
 
-v1 (original analysis, superseded):
+v1 (analysis used in the manuscript):
 
 ```
 pip install -r requirements.txt
@@ -61,6 +61,8 @@ Outputs: `table1.csv`, `results.json` (all model estimates, including multiple i
 - `analysis_v2_supp.py`: Supplementary Tables S1, S2 and S6 (v2).
 - `sensitivity_impute_igg_v2.py`: Supplementary Table S5 (v2).
 - `compare_gbs_mfs_v2.py`: Supplementary Table S7 (v2).
+- `addendum_v1_same_sample.py`: manuscript Table 3 (day-5 and 2-week increments and walking in the same patients) and half-lives from three post-infusion samples, with the v1 visit labels.
+  `python addendum_v1_same_sample.py --main <main.xlsx> --supplement <supplement.csv> --out outputs`
 - `compare_gbs_mfs.py`: post hoc comparison of IgG pharmacokinetic parameters between GBS (AMAN or AIDP) and Miller Fisher syndrome (Supplementary Table S7 and Figure S1).
   `python compare_gbs_mfs.py --main <main.xlsx> --supplement <supplement.csv> --out outputs`
 
